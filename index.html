@@ -86,6 +86,12 @@
   section.closed .head:after{content:"+"}
   section:not(.closed) .head:after{content:"–"}
   section.closed > *:not(.head){display:none}
+
+  /* три причины — главное на странице */
+  #s1 h2, #s2 h2, #s3 h2{font-size:clamp(27px, 4.2vw, 52px); letter-spacing:-.02em}
+  #s1 .num, #s2 .num, #s3 .num{font-size:clamp(13px, 1.3vw, 17px)}
+  /* служебные разделы — тише */
+  #s4 h2, #s5 h2{font-size:clamp(18px, 2vw, 24px); color:var(--mut); letter-spacing:0}
   .num{font-family:ui-monospace,monospace; font-size:clamp(12px,1.2vw,14px); color:var(--acc); letter-spacing:.1em;
     padding-top:.5em}
   h2{font-family:Georgia,serif; font-weight:400; font-size:clamp(24px,3.6vw,42px); line-height:1.08; letter-spacing:-.015em}
