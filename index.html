@@ -36,6 +36,7 @@
     transition:opacity .5s ease, visibility .5s}
   .pre.done{opacity:0; visibility:hidden}
   .pre .pct{font-family:Georgia,serif; font-size:clamp(48px,16vw,120px); line-height:.85; letter-spacing:-.04em}
+  .audit{margin-top:clamp(24px,3vw,40px); border-top:1px solid var(--line); padding-top:clamp(16px,2vw,24px)}
   .audit button{font:inherit; font-size:13px; color:var(--ink); background:none;
     border:1px solid var(--line); padding:9px 16px; cursor:pointer}
   .audit button:hover{border-color:var(--acc)}
@@ -157,10 +158,10 @@
   .why b{font-family:Georgia,serif; font-weight:400; font-size:clamp(17px,1.7vw,21px); display:block; margin-bottom:4px}
   .why p{color:var(--mut); font-size:var(--fs-body); margin:0; max-width:var(--measure)}
 
-  .links{display:flex; gap:24px; margin-top:22px}
+  .links{display:flex; gap:28px; margin:0 0 clamp(8px,1.5vw,14px); flex-wrap:wrap}
   .links button{font:inherit; font-size:14px; color:var(--ink); background:none;
     border:none; border-bottom:1px solid var(--acc); cursor:pointer; padding:6px 0}
-  .panel{display:none; margin-top:20px; border-top:1px solid var(--line); padding-top:8px}
+  .panel{display:none; margin-top:28px; border-top:1px solid var(--line); padding-top:12px}
   .panel.on{display:block}
   .panel li{max-width:var(--measure); list-style:none; padding:12px 0; border-bottom:1px solid var(--line); font-size:var(--fs-body)}
   .panel li b{display:block; font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.1em;
@@ -204,7 +205,7 @@
   <p class="lead">Ниже три вещи, которые можно потрогать. Всё интерактивное, числа настоящие.</p>
 
   <section id="s1">
-    <div class="head"><span class="num">01</span><h2>Довожу проекты до продакшена</h2></div>
+    <div class="head"><span class="num">01</span><h2>Довожу до результата</h2></div>
     <p class="note">Магазин бренда <a href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store</a> — коллективный проект, я в команде с 2022 года. Моя часть — сайт и приём заявок: оплата через API ЮKassa, приём уведомлений, Telegram-бот, Python-скрипты сборки и деплоя. 115 коммитов. Ниже — макет виджета заявок: ключи в статике не держим, вживую он работает на сайте.</p>
     <div class="tg">
       <div class="tg-h"><span class="dot"></span><span class="tg-head-txt">CVSKUK · заявки</span></div>
@@ -217,7 +218,7 @@
   </section>
 
   <section id="s2">
-    <div class="head"><span class="num">02</span><h2>Работаю с ИИ как с командой</h2></div>
+    <div class="head"><span class="num">02</span><h2>Встраиваю ИИ в работу</h2></div>
     <p class="note">Четыре эпизода из этой работы: что предложила модель и что я сделал. ИИ я применяю и вне кода: в музыке, для бренда и в продажах. Нажми на эпизод.</p>
     <div class="cases" id="cases"></div>
     <div class="diff">
@@ -228,7 +229,7 @@
   </section>
 
   <section id="s3">
-    <div class="head"><span class="num">03</span><h2>Разбираюсь в задаче и данных</h2></div>
+    <div class="head"><span class="num">03</span><h2>Разбираюсь в процессах и данных</h2></div>
     <p class="note">Разбирался в процессах разного типа: электроника и измерения, производство, отделка объектов, продажи. Ниже два набора данных, с которыми я работал: выручка по месяцам и клиентская база. Нажми на месяц.</p>
     <div class="chart" id="chart"></div>
     <div class="readout">
@@ -258,23 +259,21 @@
       <div class="why"><span class="n">03</span><div><b>Без React и сборки</b><p>Одна страница с тремя блоками. Фреймворк добавил бы зависимости, а выигрыша бы не дал.</p></div></div>
       <div class="why"><span class="n">04</span><div><b>Без больших скролл-анимаций</b><p>На телефоне это хрупко и маскирует структуру. Оставил два коротких движения: прелоадер и подсветку выбранного.</p></div></div>
       <div class="why"><span class="n">05</span><div><b>Цифры сверил с выгрузкой</b><p>В своих же материалах нашёл расхождение по месяцам — собрал выгрузку и пересчитал: 7,9 млн, 460 отгрузок, 241 покупатель.</p></div></div>
+      <div class="why"><span class="n">06</span><div><b>Тексты переписывал после проверки</b><p>Первый вариант читался как резюме: «эффективный, многопрофильный». Убрал оценки себя, оставил факты и цифры.</p></div></div>
+      <div class="why"><span class="n">07</span><div><b>Убирал лишнее</b><p>Квиз, панель слоёв, дублирующий блок с причинами — всё это было и всё ушло. Осталось то, что работает на задачу.</p></div></div>
     </div>
   </section>
 
   <section>
-    <div class="head"><h2>Детали реализации</h2></div>
-    <div class="audit">
-      <button id="abtn">Проверить текст на следы нейронки</button>
-      <div id="aresult"></div>
-    </div>
-
+    <div class="head"><h2>AI Workflow и стек</h2></div>
     <div class="links">
       <button data-panel="ai">AI Workflow</button>
       <button data-panel="stack">Стек</button>
     </div>
     <div class="panel" id="panel-ai">
       <ul>
-        <li><b>Инструменты</b><span>DeepSeek Harness: работа с файлами, запуск команд, встроенные скиллы среды. Сторонние MCP, плагины и коннекторы не подключал. Gemini — для вычитки текста.</span></li>
+        <li><b>Инструменты</b><span>Здесь — DeepSeek Harness на модели v4.1 flash 1017: общая память и контекст проекта, задачи решаются быстрее и организованнее. До этого в других проектах — Claude Code. Внешние проверки этого проекта — Gemini Hydrogen и Qwen 4 Max. Сторонние MCP, плагины и коннекторы не подключал.</span></li>
+        <li><b>Опыт с ИИ</b><span>С 2022-го: локальные модели, Stable Diffusion с первых версий, ComfyUI, генеративные пайплайны. Сейчас — агентные среды и автоматизация задач.</span></li>
         <li><b>Что отдал AI</b><span>каркас страницы, стили, черновые формулировки, проверку мелочей в вёрстке</span></li>
         <li><b>Что сделал сам</b><span>фактуру и цифры из своей выгрузки, правку и сокращение каждого текста, решения что убрать, проверку на телефоне, деплой</span></li>
         <li><b>Ключевые промпты</b><span>«переструктурируй под AI-first вакансию», «три интерактива вместо квиза», «проверь на 360px», «сократи текст вдвое»</span></li>
@@ -288,17 +287,22 @@
         <li><b>Frontend</b><span>HTML, CSS, JavaScript — без фреймворка и сборки</span></li>
         <li><b>Backend</b><span>нет: всё в браузере, ключей и внешних вызовов нет</span></li>
         <li><b>Данные</b><span>массивы в конце файла: месяцы, суммы, тексты кейсов</span></li>
-        <li><b>AI</b><span>DeepSeek (основная разработка), Gemini (вычитка текста)</span></li>
+        <li><b>AI</b><span>DeepSeek Harness, модель v4.1 flash 1017 (разработка); Gemini Hydrogen и Qwen 4 Max (внешние проверки)</span></li>
         <li><b>Хостинг</b><span>GitHub Pages, статика</span></li>
       </ul>
       <p>Почему так: задача — три интерактива на одной странице. Фреймворк дал бы лишние слои и хрупкость, выигрыша в скорости не было бы.</p>
+    </div>
+
+    <div class="audit">
+      <button id="abtn">Проверить текст на следы нейронки</button>
+      <div id="aresult"></div>
     </div>
   </section>
 
   <p style="margin-top:56px; color:var(--ink); font-size:clamp(17px,2vw,22px)">Три причины — на этой странице. Дальше — разговор.</p>
 
   <footer>
-    <span>+7 906 248-98-40 · @cslss</span>
+    <span>Сергей Кук · <a href="tel:+79062489840">+7 906 248-98-40</a> · <a href="https://t.me/cslss" target="_blank" rel="noopener">@cslss</a></span>
     <span><a href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store</a> · <a href="https://github.com/SergeiKuk" target="_blank" rel="noopener">github.com/SergeiKuk</a></span>
   </footer>
 </div>
