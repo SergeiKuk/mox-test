@@ -12,21 +12,27 @@
   :root{
     --bg:#0d0e10; --panel:#15171a; --ink:#eceae5; --mut:#8d8a84; --line:#2b2e33;
     --acc:#d9552b; --soft:#1c1f23;
+    --pad:clamp(18px, 5vw, 84px);
+    --fs-body:clamp(14px, 1.05vw, 16px);
+    --fs-prose:clamp(14px, 1.15vw, 17px);
+    --fs-small:clamp(12.5px, 0.95vw, 14px);
+    --fs-mono:clamp(10.5px, 0.8vw, 11.5px);
+    --measure:64ch;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{
     background:var(--bg); color:var(--ink);
-    font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font:var(--fs-prose)/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
     padding:clamp(20px,3.5vw,36px) 0 clamp(40px,6vw,72px);
   }
-      .wrap{width:100%; padding-inline:clamp(18px, 5vw, 84px)}
+      .wrap{width:100%; padding-inline:var(--pad)}
   /* grain */
   .grain{position:fixed; inset:0; pointer-events:none; z-index:40; opacity:.055;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
   /* preloader */
   .pre{position:fixed; inset:0; z-index:60; background:var(--bg);
-    display:flex; align-items:flex-end; justify-content:space-between; padding:clamp(18px,4vw,40px) clamp(18px,5vw,84px);
+    display:flex; align-items:flex-end; justify-content:space-between; padding:clamp(18px,4vw,40px) var(--pad);
     transition:opacity .5s ease, visibility .5s}
   .pre.done{opacity:0; visibility:hidden}
   .pre .pct{font-family:Georgia,serif; font-size:clamp(48px,16vw,120px); line-height:.85; letter-spacing:-.04em}
@@ -36,7 +42,7 @@
   .audit #aresult{display:none; margin-top:14px; font-size:14px; color:var(--mut)}
   .audit #aresult.on{display:block}
   .audit-line{margin:0 0 8px}
-  .audit-row{margin:0 0 4px; font-family:ui-monospace,monospace; font-size:12.5px; letter-spacing:.02em}
+  .audit-row{margin:0 0 4px; font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.02em}
   .audit-row b{color:var(--acc)}
   .audit-row i{color:#5d6469; font-style:normal}
   .audit-row .ex{color:#5d6469}
@@ -52,7 +58,7 @@
   footer a{color:var(--mut); border-bottom-color:var(--line)}
   footer a:hover{color:var(--acc); border-bottom-color:var(--acc)}
 
-  .mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:11px;
+  .mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; font-size:var(--fs-mono);
         letter-spacing:.14em; text-transform:uppercase; color:var(--mut)}
   header{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
          padding-bottom:10px; border-bottom:1px solid var(--line)}
@@ -65,9 +71,11 @@
   section{margin-top:clamp(40px, 6vw, 84px); display:grid; grid-template-columns:repeat(12, 1fr);
     column-gap:clamp(12px, 2vw, 28px); row-gap:0}
   section > *{grid-column:1 / -1}
+  .head{margin-bottom:clamp(14px,1.8vw,20px)}
+  section > :last-child{margin-bottom:0}
   .head{grid-column:1 / span 5}
   .note{grid-column:7 / span 6}
-  .note{color:var(--mut); font-size:clamp(14px,1.25vw,16px); margin:0 0 clamp(18px,2.5vw,28px); max-width:46ch}
+  .note{color:var(--mut); font-size:var(--fs-body); margin:0 0 clamp(18px,2.5vw,28px); max-width:var(--measure)}
   @media (max-width:900px){ .head{grid-column:1 / -1} .note{grid-column:1 / -1} }
   .head{display:flex; align-items:baseline; gap:14px; padding-top:12px; border-top:1px solid var(--line)}
   .num{font-family:ui-monospace,monospace; font-size:clamp(12px,1.2vw,14px); color:var(--acc); letter-spacing:.1em;
@@ -86,13 +94,13 @@
   .col.on span{color:var(--acc)}
   .readout{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-top:16px}
   .readout b{font-family:Georgia,serif; font-weight:400; font-size:clamp(28px,6.5vw,40px); letter-spacing:-.02em}
-  .readout small{color:var(--mut); font-size:13px}
+  .readout small{color:var(--mut); font-size:var(--fs-small)}
 
   /* switch */
-  .switch{display:flex; gap:10px; margin:4px 0 22px; flex-wrap:wrap}
-  .switch button{font:inherit; font-size:14px; font-weight:600; color:var(--ink);
-    background:transparent; border:1px solid var(--line); padding:12px 26px; cursor:pointer;
-    min-height:46px; min-width:104px; transition:all .15s}
+  .switch{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 clamp(18px,2.5vw,26px)}
+  .switch button{font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink);
+    background:transparent; border:1px solid var(--line); padding:12px 20px; cursor:pointer;
+    min-height:46px; width:100%; transition:all .15s}
   .switch button:hover{border-color:#3b4249}
   .switch button.on{background:var(--acc); border-color:var(--acc); color:#120c09}
 
@@ -100,9 +108,9 @@
   .side .big{font-family:Georgia,serif; font-size:clamp(30px,8vw,44px); line-height:1}
   .side .big.before{color:var(--mut)}
   .side .big.after{color:var(--acc)}
-  .side .cap{font-size:12px; color:var(--mut); margin-top:6px}
+  .side .cap{font-size:var(--fs-small); color:var(--mut); margin-top:6px}
   .arrow{color:var(--line); font-size:18px}
-  #sysnote{color:var(--mut); font-size:14px; margin-top:18px; max-width:58ch}
+  #sysnote{color:var(--mut); font-size:var(--fs-body); margin-top:18px; max-width:var(--measure)}
 
   /* tg mock */
   .tg{border:1px solid var(--line); background:#101215}
@@ -124,45 +132,52 @@
        border:none; padding:12px 20px; cursor:pointer}
 
   /* diff cases */
-  .cases{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px}
-  .cases button{font-family:ui-monospace,monospace; font-size:11.5px; letter-spacing:.08em;
+  .cases{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:0 0 clamp(16px,2vw,24px)}
+  .cases button{font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.08em;
     text-transform:uppercase; color:var(--mut); background:transparent; border:1px solid var(--line);
-    padding:10px 16px; cursor:pointer; min-height:44px; transition:all .15s}
+    padding:12px 10px; cursor:pointer; min-height:46px; width:100%; text-align:center;
+    transition:all .15s}
   .cases button:hover{color:var(--ink); border-color:#3b4249}
   .cases button.on{color:#120c09; background:var(--acc); border-color:var(--acc); font-weight:600}
-  .diff{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line)}
+  .diff{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line);
+    margin-top:clamp(16px,2vw,24px); align-items:stretch}
   .diff > div{padding:16px}
   .diff > div:first-child{border-right:1px solid var(--line); background:#101215}
-  .diff .lbl{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.12em;
+  .diff .lbl{font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.12em;
     text-transform:uppercase; color:var(--mut); display:block; margin-bottom:8px}
   .diff .then{color:#9a938c}
   .diff .now{color:var(--ink)}
-  .diff p{font-size:14px; margin:0}
+  .diff p{font-size:var(--fs-body); margin:0; max-width:var(--measure)}
   .why-line{color:var(--mut); font-size:13.5px; margin-top:14px}
   .why-line b{color:var(--acc); font-weight:600}
 
   /* reasons */
   .why{display:grid; grid-template-columns:auto 1fr; gap:20px; padding:20px 0; border-bottom:1px solid var(--line)}
   .why .n{font-family:ui-monospace,monospace; font-size:12px; color:var(--acc); padding-top:4px}
-  .why b{font-family:Georgia,serif; font-weight:400; font-size:19px; display:block; margin-bottom:4px}
-  .why p{color:var(--mut); font-size:14px; margin:0}
+  .why b{font-family:Georgia,serif; font-weight:400; font-size:clamp(17px,1.7vw,21px); display:block; margin-bottom:4px}
+  .why p{color:var(--mut); font-size:var(--fs-body); margin:0; max-width:var(--measure)}
 
   .links{display:flex; gap:24px; margin-top:22px}
   .links button{font:inherit; font-size:14px; color:var(--ink); background:none;
     border:none; border-bottom:1px solid var(--acc); cursor:pointer; padding:6px 0}
   .panel{display:none; margin-top:20px; border-top:1px solid var(--line); padding-top:8px}
   .panel.on{display:block}
-  .panel li{list-style:none; padding:12px 0; border-bottom:1px solid var(--line); font-size:14px}
+  .panel li{max-width:var(--measure); list-style:none; padding:12px 0; border-bottom:1px solid var(--line); font-size:var(--fs-body)}
   .panel li b{display:block; font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.1em;
     text-transform:uppercase; color:var(--mut); margin-bottom:3px; font-weight:400}
   .panel p{color:var(--mut); font-size:14px; margin-top:12px}
 
   footer{margin-top:60px; padding-top:14px; border-top:1px solid var(--line);
-    font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.08em;
+    font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.08em;
     text-transform:uppercase; color:var(--mut); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+  @media (max-width:640px){
+    .cases{grid-template-columns:repeat(2, 1fr)}
+  }
 
   @media (max-width:520px){
     .pair{grid-template-columns:1fr; text-align:left}
+
     .arrow{transform:rotate(90deg)}
     .diff{grid-template-columns:1fr}
     .diff > div:first-child{border-right:none; border-bottom:1px solid var(--line)}
@@ -185,12 +200,12 @@
   </header>
 
   <h1>Три причины<br>работать <em>со мной</em></h1>
-  <p class="lead">Собираю вещи: сайты, интеграции, бренд, музыку — от идеи до запуска. Мультидисциплинарный художник, дизайнер и инженер.</p>
+  <p class="lead">Дизайн, код и производство — от идеи до запуска. Мультидисциплинарный художник и инженер; в бренде CVSKUK делаю сайт и заявки.</p>
   <p class="lead">Ниже три вещи, которые можно потрогать. Всё интерактивное, числа настоящие.</p>
 
   <section id="s1">
     <div class="head"><span class="num">01</span><h2>Довожу проекты до продакшена</h2></div>
-    <p class="note">Магазин бренда <a href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store</a> — коллективный проект: в команде с 2022 года, участвую в продукте, производстве и digital. Внутри — оплата через API ЮKassa, приём уведомлений, Telegram-бот, Python-скрипты сборки и деплоя. 115 коммитов. Ниже — макет виджета заявок: ключи в статике не держим, вживую он работает на сайте.</p>
+    <p class="note">Магазин бренда <a href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store</a> — коллективный проект, я в команде с 2022 года. Моя часть — сайт и приём заявок: оплата через API ЮKassa, приём уведомлений, Telegram-бот, Python-скрипты сборки и деплоя. 115 коммитов. Ниже — макет виджета заявок: ключи в статике не держим, вживую он работает на сайте.</p>
     <div class="tg">
       <div class="tg-h"><span class="dot"></span><span class="tg-head-txt">CVSKUK · заявки</span></div>
       <div class="tg-body" id="tgbody"></div>
@@ -203,7 +218,7 @@
 
   <section id="s2">
     <div class="head"><span class="num">02</span><h2>Работаю с ИИ как с командой</h2></div>
-    <p class="note">Четыре эпизода из этой работы: где модель ошиблась, где я её не послушал и как проверял результат. Кликни.</p>
+    <p class="note">Четыре эпизода из этой работы: что предложила модель и что я сделал. ИИ я применяю и вне кода: в музыке, для бренда и в продажах. Нажми на эпизод.</p>
     <div class="cases" id="cases"></div>
     <div class="diff">
       <div><span class="lbl">сгенерировал ИИ</span><p class="then" id="d-ai"></p></div>
@@ -213,8 +228,8 @@
   </section>
 
   <section id="s3">
-    <div class="head"><span class="num">03</span><h2>Вникаю в задачу и данные</h2></div>
-    <p class="note">Год в продажах и инженерное образование — это про умение разобраться в чужом процессе. Ниже два набора данных, с которыми я работал: выручка по месяцам и клиентская база. Нажми на месяц.</p>
+    <div class="head"><span class="num">03</span><h2>Разбираюсь в задаче и данных</h2></div>
+    <p class="note">Разбирался в процессах разного типа: электроника и измерения, производство, отделка объектов, продажи. Ниже два набора данных, с которыми я работал: выручка по месяцам и клиентская база. Нажми на месяц.</p>
     <div class="chart" id="chart"></div>
     <div class="readout">
       <b id="val">7,9 млн ₽</b>
@@ -230,6 +245,7 @@
       <div class="arrow">→</div>
       <div class="side"><div class="big" id="f2">5 782</div><div class="cap" id="c2">контакта в выгрузке</div></div>
     </div>
+    <p class="note" style="margin-top:clamp(16px,2vw,24px)">Код писал не только для веба: SuperCollider и C++ — звук и управление светом.</p>
     <p id="sysnote">До: никто не знает, сколько клиентов реально есть — один и тот же человек живёт в базе под пятью написаниями.</p>
   </section>
 
