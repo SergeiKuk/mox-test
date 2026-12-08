@@ -284,7 +284,7 @@
     </div>
     <p class="note">Магазин бренда одежды. Платёжный API, бот, Python-сборка, деплой — всё это я разбирал и внедрял сам, без курсов и наставников. 115 коммитов. Ниже — форма заявок: ключи в статике не держим, вживую она работает на сайте.</p>
     <div class="sub">
-    <p class="mono">как приходит заявка · макет</p>
+    <p class="mono">как приходит заявка</p>
     <div class="tg">
       <div class="tg-h"><span class="dot"></span><span class="tg-head-txt">CVSKUK · заявки</span></div>
       <div class="tg-body" id="tgbody"></div>
@@ -297,7 +297,7 @@
       <label class="f"><span>что нужно</span><input id="f-msg" placeholder="Например: джинсы L, к концу недели" maxlength="120"></label>
       <button class="btn" id="send">Отправить заявку</button>
     </div>
-    <p class="hint" id="hint">Три поля, проверка на клиенте — как в форме на сайте.</p>
+    <p class="hint" id="hint">Проверка полей идёт на клиенте, как в форме на сайте.</p>
     <details class="payload" id="payloadbox">
       <summary>что уходит в telegram api</summary>
       <pre id="payload">{}</pre>
@@ -319,11 +319,12 @@
 
   <section id="s3">
     <div class="head"><span class="num">03</span><h2>Считаю эффект</h2></div>
-    <p class="note">Каждый столбец — месяц. Нажми, чтобы увидеть отгрузки, клиентов и средний чек. Инструмент нужен ради результата, поэтому результат надо мерить. График ниже — мои продажи в профкосметике: выручка по месяцам, включая май, где всё просело. Там же я работал с ИИ — сводил таблицы, размечал базу, готовил ответы клиентам. Нажми на месяц: у каждого столбца видны отгрузки, клиенты и средний чек.</p>
+    <p class="note">Результат надо мерить — иначе непонятно, работает ли инструмент. График ниже — мои продажи в профкосметике: выручка по месяцам, включая май, где всё просело.</p>
+    <p class="note">Там же я работал с ИИ: сводил таблицы, размечал базу, готовил ответы клиентам. Нажми на месяц — увидишь отгрузки, клиентов и средний чек.</p>
     <div class="chart" id="chart"></div>
     <div class="readout">
       <b id="val">7,9 млн ₽</b>
-      <small id="note">январь–ноябрь 2026 · 460 отгрузок · 241 покупатель из базы в 260 клиентов</small>
+      <small id="note">январь–ноябрь 2026 · 460 отгрузок · 241 клиент</small>
     </div>
     <p class="note" style="margin-top:clamp(20px,2.6vw,30px)">И то же самое в клиентской базе — по шагам, от данных до денег.</p>
     <div class="pipe">
@@ -479,7 +480,7 @@ MONTHS.forEach((d)=>{
     if (col.classList.contains('on')) {
       document.querySelectorAll('.col').forEach(c=>c.classList.remove('on'));
       el('val').textContent = '7,9 млн ₽';
-      el('note').textContent = 'январь–ноябрь 2026 · 460 отгрузок · 241 покупатель из базы в 260 клиентов';
+      el('note').textContent = 'январь–ноябрь 2026 · 460 отгрузок · 241 клиент';
       return;
     }
     document.querySelectorAll('.col').forEach(c=>c.classList.remove('on'));
