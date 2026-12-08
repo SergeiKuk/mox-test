@@ -133,6 +133,17 @@
   .bubble .meta{display:block; color:var(--mut); font-size:10.5px; margin-top:6px;
                 font-family:ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase}
   .bubble.mine{align-self:flex-end; background:#1a1f24; border:1px solid var(--line)}
+  .hint{font-size:var(--fs-small); color:var(--mut); margin-top:10px; min-height:18px}
+  .hint.err{color:var(--acc)}
+  .payload{margin-top:14px; border-top:1px solid var(--line); padding-top:12px}
+  .payload summary{cursor:pointer; font-family:ui-monospace,monospace; font-size:var(--fs-mono);
+    letter-spacing:.08em; text-transform:uppercase; color:var(--mut); list-style:none}
+  .payload summary::-webkit-details-marker{display:none}
+  .payload summary:before{content:"+ "; color:var(--acc)}
+  .payload[open] summary:before{content:"– "}
+  .payload pre{margin:10px 0 0; padding:12px; background:#0c0e10; border:1px solid var(--line);
+    overflow-x:auto; font-family:ui-monospace,monospace; font-size:11.5px; line-height:1.5; color:#b9c0c6}
+
   .formrow{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
   input{font:inherit; color:var(--ink); background:#101215; border:1px solid var(--line);
         padding:12px; flex:1; min-width:180px}
@@ -226,11 +237,11 @@
     <p class="note">Магазин бренда <a href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store</a> — коллективный проект, я в команде с 2022 года. Моя часть — сайт и приём заявок: оплата через API ЮKassa, приём уведомлений, Telegram-бот, Python-скрипты сборки и деплоя. 115 коммитов. Ниже — макет виджета заявок: ключи в статике не держим, вживую он работает на сайте.</p>
     <figure class="proof">
       <img src="store.jpg" alt="Главная страница магазина cvskuk.store" loading="lazy" width="1280" height="1244">
-      <figcaption>cvskuk.store — главная. Скриншот живой версии, не макет.</figcaption>
+      <figcaption>cvskuk.store — главная страница</figcaption>
     </figure>
 
     <div class="sub">
-    <p class="mono">как приходит заявка</p>
+    <p class="mono">как приходит заявка · макет</p>
     <div class="tg">
       <div class="tg-h"><span class="dot"></span><span class="tg-head-txt">CVSKUK · заявки</span></div>
       <div class="tg-body" id="tgbody"></div>
@@ -239,6 +250,11 @@
       <input id="msg" aria-label="Текст заявки" placeholder="Например: нужны джинсы L, сроки?" maxlength="120">
       <button class="btn" id="send">Отправить</button>
     </div>
+    <p class="hint" id="hint">Напишите что угодно — увидите, что уходит в API.</p>
+    <details class="payload">
+      <summary>что уходит в telegram api</summary>
+      <pre id="payload">{}</pre>
+    </details>
     </div>
   </section>
 
@@ -489,11 +505,35 @@ function bubble(text, mine){
   tg.scrollTop = tg.scrollHeight;
 }
 bubble('добрый день! есть джинсы L в наличии?');
+function tgPayload(text){
+  const t = new Date();
+  return {
+    method: 'sendMessage',
+    chat_id: '***',
+    text: '[заявка] ' + text,
+    date: t.toISOString().slice(0,19).replace('T',' ')
+  };
+}
 el('send').onclick = ()=>{
   const i = el('msg');
+  const hint = el('hint');
   const v = i.value.trim();
-  if(!v) return;
-  bubble(v); i.value='';
+  if(!v){
+    hint.textContent = 'Пустая заявка не уходит — проверка на клиенте.';
+    hint.classList.add('err');
+    i.focus();
+    return;
+  }
+  if(v.length < 3){
+    hint.textContent = 'Слишком коротко: нужно хотя бы 3 символа.';
+    hint.classList.add('err');
+    return;
+  }
+  hint.textContent = 'Отправлено. Ниже — то, что уходит в Telegram API.';
+  hint.classList.remove('err');
+  bubble(v);
+  el('payload').textContent = JSON.stringify(tgPayload(v), null, 2);
+  i.value = '';
   setTimeout(()=>bubble('принял, отвечу в течение дня', true), 500);
 };
 el('msg').addEventListener('keydown', e=>{
