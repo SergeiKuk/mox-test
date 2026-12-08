@@ -134,6 +134,12 @@
   #sysnote{color:var(--mut); font-size:var(--fs-body); margin-top:18px; max-width:var(--measure)}
 
   /* tg mock */
+  .case-link{display:inline-flex; align-items:baseline; gap:10px; margin:0 0 clamp(10px,1.4vw,14px);
+    font-family:Georgia,serif; font-size:clamp(22px,2.6vw,32px); line-height:1.1;
+    color:var(--ink); border-bottom:1px solid transparent}
+  .case-link span{color:var(--acc); font-size:.8em}
+  .case-link:hover{color:var(--acc); border-bottom-color:var(--acc)}
+
   .sub{margin-top:clamp(26px,3.2vw,40px); padding-top:clamp(16px,2vw,24px); border-top:1px solid var(--line)}
   .sub p.mono{margin:0 0 12px; color:var(--ink)}
 
@@ -269,7 +275,8 @@
 
   <section id="s1">
     <div class="head"><span class="num">01</span><h2>Быстро осваиваю незнакомое</h2></div>
-    <p class="note"><a href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store</a> — магазин бренда одежды. Платёжный API, бот, Python-сборка, деплой — всё это я разбирал и внедрял сам, без курсов и наставников. 115 коммитов. Ниже — макет виджета заявок: ключи в статике не держим, вживую он работает на сайте.</p>
+    <a class="case-link" href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store <span>↗</span></a>
+    <p class="note">Магазин бренда одежды. Платёжный API, бот, Python-сборка, деплой — всё это я разбирал и внедрял сам, без курсов и наставников. 115 коммитов. Ниже — макет виджета заявок: ключи в статике не держим, вживую он работает на сайте.</p>
     <div class="sub">
     <p class="mono">как приходит заявка · макет</p>
     <div class="tg">
