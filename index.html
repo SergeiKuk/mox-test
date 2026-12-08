@@ -17,7 +17,7 @@
     --fs-prose:clamp(14px, 1.15vw, 17px);
     --fs-small:clamp(12.5px, 0.95vw, 14px);
     --fs-mono:clamp(10.5px, 0.8vw, 11.5px);
-    --measure:64ch;
+    --measure:72ch;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{
@@ -74,9 +74,14 @@
   section > *{grid-column:1 / -1}
   .head{margin-bottom:clamp(14px,1.8vw,20px)}
   section > :last-child{margin-bottom:0}
-  .head{grid-column:1 / span 5}
+  .head{grid-column:1 / span 4}
   .note{grid-column:7 / span 6}
   .note{color:var(--mut); font-size:var(--fs-body); margin:0 0 clamp(18px,2.5vw,28px); max-width:var(--measure)}
+  @media (min-width:900px){
+    .head{grid-column:1 / span 4}
+    .note{grid-column:5 / -1}
+    section > *:not(.head):not(.note){grid-column:5 / -1}
+  }
   @media (max-width:900px){ .head{grid-column:1 / -1} .note{grid-column:1 / -1} }
   .head{display:flex; align-items:baseline; gap:14px; padding-top:12px; border-top:1px solid var(--line);
     cursor:pointer; user-select:none}
