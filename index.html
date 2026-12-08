@@ -114,6 +114,11 @@
   #sysnote{color:var(--mut); font-size:var(--fs-body); margin-top:18px; max-width:var(--measure)}
 
   /* tg mock */
+  .proof{margin:0 0 clamp(18px,2.4vw,28px); border:1px solid var(--line); background:#101215}
+  .proof img{display:block; width:100%; height:auto}
+  .proof figcaption{padding:10px 14px; font-size:var(--fs-small); color:var(--mut);
+    border-top:1px solid var(--line)}
+
   .tg{border:1px solid var(--line); background:#101215}
   .tg-h{display:flex; align-items:center; gap:8px; padding:9px 14px; border-bottom:1px solid var(--line)}
   .dot{width:7px; height:7px; border-radius:50%; background:var(--acc)}
@@ -207,6 +212,11 @@
   <section id="s1">
     <div class="head"><span class="num">01</span><h2>Довожу до результата</h2></div>
     <p class="note">Магазин бренда <a href="https://cvskuk.store" target="_blank" rel="noopener">cvskuk.store</a> — коллективный проект, я в команде с 2022 года. Моя часть — сайт и приём заявок: оплата через API ЮKassa, приём уведомлений, Telegram-бот, Python-скрипты сборки и деплоя. 115 коммитов. Ниже — макет виджета заявок: ключи в статике не держим, вживую он работает на сайте.</p>
+    <figure class="proof">
+      <img src="store.jpg" alt="Главная страница магазина cvskuk.store" loading="lazy" width="1280" height="1244">
+      <figcaption>cvskuk.store — главная. Скриншот живой версии, не макет.</figcaption>
+    </figure>
+
     <div class="tg">
       <div class="tg-h"><span class="dot"></span><span class="tg-head-txt">CVSKUK · заявки</span></div>
       <div class="tg-body" id="tgbody"></div>
