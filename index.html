@@ -78,9 +78,9 @@
   .note{grid-column:7 / span 6}
   .note{color:var(--mut); font-size:var(--fs-body); margin:0 0 clamp(18px,2.5vw,28px); max-width:var(--measure)}
   @media (min-width:900px){
-    .head{grid-column:1 / span 4}
-    .note{grid-column:5 / -1}
-    section > *:not(.head):not(.note){grid-column:5 / -1}
+    .head{grid-column:1 / -1}
+    .note{grid-column:1 / -1}
+    section > *:not(.head):not(.note){grid-column:1 / -1}
   }
   @media (max-width:900px){ .head{grid-column:1 / -1} .note{grid-column:1 / -1} }
   .head{display:flex; align-items:baseline; gap:14px; padding-top:12px; border-top:1px solid var(--line);
