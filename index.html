@@ -201,22 +201,28 @@
   .why b{font-family:Georgia,serif; font-weight:400; font-size:clamp(17px,1.7vw,21px); display:block; margin-bottom:4px}
   .why p{color:var(--mut); font-size:var(--fs-body); margin:0; max-width:var(--measure)}
 
+  .sub-h{font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--acc); margin:clamp(22px,2.8vw,32px) 0 0; font-weight:400}
+  .panel-box{border-top:1px solid var(--line); margin-top:10px}
   .links{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 clamp(10px,1.6vw,16px)}
   .links button{font:inherit; font-size:var(--fs-body); font-weight:600; color:var(--ink);
     background:transparent; border:1px solid var(--line); padding:14px 18px; cursor:pointer;
     min-height:48px; transition:all .15s}
   .links button:hover{border-color:#3b4249}
   .links button.on{background:var(--acc); border-color:var(--acc); color:#120c09}
-  .panel{display:none; margin-top:28px; border-top:1px solid var(--line); padding-top:12px}
-  .panel.on{display:block}
-  .panel ul{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line)}
-  .panel li{max-width:none; list-style:none; padding:14px 0; border-bottom:1px solid var(--line);
-    font-size:var(--fs-body); display:grid; grid-template-columns:minmax(120px, 190px) 1fr;
-    gap:8px 20px; align-items:baseline}
-  .panel li b{font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.1em;
-    text-transform:uppercase; color:var(--mut); font-weight:400; padding-top:2px}
-  .panel li span{color:var(--ink); max-width:var(--measure)}
-  .panel p{color:var(--mut); font-size:14px; margin-top:12px}
+  .panel-box ul{display:flex; flex-direction:column; gap:0}
+  .panel-box li{list-style:none; padding:16px 0; border-bottom:1px solid var(--line);
+    font-size:var(--fs-body); line-height:1.6; display:grid;
+    grid-template-columns:minmax(110px, 180px) 1fr; gap:6px 24px; align-items:baseline}
+  .panel-box li:first-child{padding-top:14px}
+  .panel-box li b{font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.12em;
+    text-transform:uppercase; color:var(--mut); font-weight:400; line-height:1.5}
+  .panel-box li span{color:#cfd4d8; max-width:var(--measure)}
+  .panel-box p{color:var(--mut); font-size:var(--fs-body); margin:16px 0 0; max-width:var(--measure)}
+  @media (max-width:700px){
+    .panel-box li{grid-template-columns:1fr; gap:3px}
+    .panel-box li b{color:var(--acc)}
+  }
 
   footer{margin-top:60px; padding-top:14px; border-top:1px solid var(--line);
     font-family:ui-monospace,monospace; font-size:var(--fs-mono); letter-spacing:.08em;
@@ -337,13 +343,10 @@
     </div>
   </section>
 
-  <section>
+  <section id="s5">
     <div class="head"><h2>AI Workflow и стек</h2></div>
-    <div class="links">
-      <button data-panel="ai">AI Workflow</button>
-      <button data-panel="stack">Стек</button>
-    </div>
-    <div class="panel" id="panel-ai">
+    <h3 class="sub-h">AI Workflow</h3>
+    <div class="panel-box">
       <ul>
         <li><b>Инструменты</b><span>Здесь — DeepSeek Harness на модели v4.1 flash 1017: общая память и контекст проекта, задачи решаются быстрее и организованнее. До этого в других проектах — Claude Code. Внешние проверки этого проекта — Gemini Hydrogen и Qwen 4 Max. Сторонние MCP, плагины и коннекторы не подключал.</span></li>
         <li><b>Опыт с ИИ</b><span>С 2022-го: локальные модели, Stable Diffusion с первых версий, ComfyUI, генеративные пайплайны. Сейчас — агентные среды и автоматизация задач.</span></li>
@@ -355,7 +358,8 @@
         <li><b>Время и токены</b><span>по этапам не замерял — работа шла в общем рабочем чате. Статистики токенов в среде нет, выдумывать не буду</span></li>
       </ul>
     </div>
-    <div class="panel" id="panel-stack">
+    <h3 class="sub-h">Стек</h3>
+    <div class="panel-box">
       <ul>
         <li><b>Frontend</b><span>HTML, CSS, JavaScript — без фреймворка и сборки</span></li>
         <li><b>Backend</b><span>нет: всё в браузере, ключей и внешних вызовов нет</span></li>
@@ -592,21 +596,12 @@ document.querySelectorAll('section > .head').forEach(h=>{
 });
 
 /* по умолчанию раскрыт только первый блок */
-['s1','s2','s3','s4'].forEach(id=>{
+['s1','s2','s3','s4','s5'].forEach(id=>{
   const sec = document.getElementById(id);
   if(sec){ sec.classList.add('closed'); const hh = sec.querySelector('.head'); if(hh) hh.setAttribute('aria-expanded','false'); }
 });
 
-/* panels */
-document.querySelectorAll('[data-panel]').forEach(b=>{
-  b.onclick = ()=>{
-    const p = el('panel-' + b.dataset.panel);
-    const open = p.classList.contains('on');
-    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
-    document.querySelectorAll('[data-panel]').forEach(x=>x.classList.remove('on'));
-    if(!open){ p.classList.add('on'); b.classList.add('on'); }
-  };
-});
+/* панели: секция сворачивается целиком */
 </script>
 </body>
 </html>
